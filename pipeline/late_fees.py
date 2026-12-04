@@ -16,7 +16,7 @@ from datetime import datetime
 from pathlib import Path
 
 DATA_FILE = Path(__file__).parent.parent / "data" / "rentals_2022_08.csv"
-LATE_FEE_PER_DAY = 1.00  # pounds per day late
+LATE_FEE_PER_DAY = 1.50  # pounds per day late, new rate from September
 
 
 def read_rentals(path):
