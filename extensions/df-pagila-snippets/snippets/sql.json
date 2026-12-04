@@ -1,0 +1,33 @@
+{
+  "Pagila rentals with film and customer": {
+    "prefix": "pg-rentals",
+    "description": "Rentals joined to film and customer, for one date range.",
+    "body": [
+      "SELECT r.rental_id,",
+      "       r.rental_date,",
+      "       r.return_date,",
+      "       f.title,",
+      "       c.first_name || ' ' || c.last_name AS customer_name",
+      "FROM main.rental AS r",
+      "JOIN main.inventory AS i ON i.inventory_id = r.inventory_id",
+      "JOIN main.film AS f ON f.film_id = i.film_id",
+      "JOIN main.customer AS c ON c.customer_id = r.customer_id",
+      "WHERE r.rental_date >= '${1:2022-08-01}'",
+      "  AND r.rental_date < '${2:2022-09-01}'",
+      "ORDER BY r.rental_date;",
+      "$0"
+    ]
+  },
+  "Pagila payments per month": {
+    "prefix": "pg-revenue",
+    "description": "Total payments per calendar month.",
+    "body": [
+      "SELECT DATE_TRUNC('month', p.payment_date) AS month,",
+      "       SUM(p.amount) AS revenue",
+      "FROM main.payment AS p",
+      "GROUP BY 1",
+      "ORDER BY 1;",
+      "$0"
+    ]
+  }
+}

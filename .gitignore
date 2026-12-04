@@ -1,0 +1,10 @@
+# Your Pagila login lives in .env, never in Git
+.env
+
+# Files Python, Jupyter and pytest make
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Files the pipelines write
+output/

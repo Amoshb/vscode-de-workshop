@@ -1,0 +1,31 @@
+{
+  "name": "df-pagila-snippets",
+  "displayName": "DF Pagila Snippets",
+  "description": "Code snippets for Digital Futures data engineering learners: a Pagila connection from .env, and common Pagila queries.",
+  "version": "0.1.0",
+  "publisher": "digital-futures-academy",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./snippets/python.json"
+      },
+      {
+        "language": "sql",
+        "path": "./snippets/sql.json"
+      }
+    ]
+  },
+  "files": [
+    "snippets",
+    "README.md",
+    "LICENSE"
+  ]
+}

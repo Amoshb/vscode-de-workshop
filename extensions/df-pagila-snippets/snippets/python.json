@@ -1,0 +1,53 @@
+{
+  "Pagila engine from .env": {
+    "prefix": "df-engine",
+    "description": "Load .env and build a SQLAlchemy engine for Pagila (PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD).",
+    "body": [
+      "import os",
+      "",
+      "from dotenv import load_dotenv",
+      "from sqlalchemy import URL, create_engine",
+      "",
+      "",
+      "def get_engine():",
+      "    \"\"\"A SQLAlchemy engine for the database named in .env.\"\"\"",
+      "    load_dotenv()",
+      "    url = URL.create(",
+      "        \"postgresql+psycopg\",",
+      "        username=os.environ[\"PGUSER\"],",
+      "        password=os.environ[\"PGPASSWORD\"],",
+      "        host=os.environ[\"PGHOST\"],",
+      "        port=int(os.environ[\"PGPORT\"]),",
+      "        database=os.environ[\"PGDATABASE\"],",
+      "    )",
+      "    return create_engine(url)",
+      "$0"
+    ]
+  },
+  "Read a query into a DataFrame": {
+    "prefix": "df-read-sql",
+    "description": "Run a SQL query on Pagila and read the result into a pandas DataFrame. Needs: import pandas as pd, and from sqlalchemy import text.",
+    "body": [
+      "with ${1:engine}.connect() as conn:",
+      "    ${2:df} = pd.read_sql(text(\"\"\"",
+      "        SELECT ${3:*}",
+      "        FROM main.${4:film}",
+      "        LIMIT ${5:10}",
+      "    \"\"\"), conn)",
+      "$0"
+    ]
+  },
+  "Script entry point": {
+    "prefix": "df-main",
+    "description": "A main() function and the line that runs it only when the file is run as a script.",
+    "body": [
+      "def main():",
+      "    ${1:pass}",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    main()",
+      "$0"
+    ]
+  }
+}
